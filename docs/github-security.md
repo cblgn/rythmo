@@ -92,15 +92,16 @@ sécurité sont activées indépendamment du calendrier.
 Les mises à jour AGP, Gradle et Kotlin restent **manuelles** : vérifier leur
 compatibilité ensemble. Les autres mises à jour mineures/patch de Dependabot
 peuvent demander l'auto-merge ; elles restent soumises au ruleset et aux analyses.
-La politique vérifie l'auteur et les commits du bot. Son workflow privilégié
-`pull_request_target` ne fait aucun checkout et n'exécute aucun code de la PR.
+La politique vérifie l'auteur et les commits du bot. Son workflow, déclenché par
+`pull_request` (GitHub bloque `pull_request_target` par défaut sur les dépôts publics
+depuis décembre 2026), ne fait aucun checkout et n'exécute aucun code de la PR.
 Les versions majeures, drafts et métadonnées non vérifiables ne sont pas éligibles.
 Activer `DEPENDABOT_AUTOMERGE=true` seulement après vérification du ruleset.
 
 ## Audit initial et entretien
 
 L'audit initial du 18 septembre 2026 révélait 51 alertes dans l'ancien outillage.
-La mise à niveau vers AGP 9.4.1, Gradle 9.7.1 et le plugin Kotlin 2.4.20, complétée par six
+La mise à niveau vers AGP 9.4.1, Gradle 9.7.1 et le plugin Kotlin 2.4.20, complétée par des
 contraintes minimales de versions sur des bibliothèques d'outillage, a supprimé
 les vulnérabilités trouvées par OSV dans le graphe résolu complet. Ces contraintes ne rajoutent pas de bibliothèques à l'application.
 Les tests JVM, Android Lint et le build debug passent après ces changements.
