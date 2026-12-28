@@ -105,6 +105,8 @@ La mise à niveau vers AGP 9.4.1, Gradle 9.7.1 et le plugin Kotlin 2.4.20, compl
 contraintes minimales de versions sur des bibliothèques d'outillage, a supprimé
 les vulnérabilités trouvées par OSV dans le graphe résolu complet. Ces contraintes ne rajoutent pas de bibliothèques à l'application.
 Les tests JVM, Android Lint et le build debug passent après ces changements.
+Gradle est passé en 9.9.4 le 28 décembre 2026 pour corriger les avis de sécurité
+publiés sur la version 9.7.1.
 
 Le plugin Gradle Kotlin reste en 2.4.20, qui corrige
 [GHSA-r937-wjx7-w2jp](https://osv.dev/vulnerability/GHSA-r937-wjx7-w2jp).
